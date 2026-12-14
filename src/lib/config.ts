@@ -152,6 +152,12 @@ export function validateSelection(
     if (values[key])
       for (const dep of deps)
         if (!values[dep]) errors.push(`${key} requires ${dep}.`);
+  // The Lynx and PC Engine flash repro code calls FLASH.ino helpers that the
+  // firmware compiles only under ENABLE_FLASH8.
+  if (values.ENABLE_FLASH && !values.ENABLE_FLASH8)
+    for (const core of ["ENABLE_LYNX", "ENABLE_PCE"])
+      if (values[core])
+        errors.push(`${core} with ENABLE_FLASH requires ENABLE_FLASH8.`);
   return errors;
 }
 

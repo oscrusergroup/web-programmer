@@ -42,6 +42,19 @@ test("requires hardware and validates dependencies and unsafe combinations", () 
   values.ENABLE_VSELECT = true;
   assert.match(validateSelection(schema, values).join(), /VSELECT/);
 });
+test("Lynx and PC Engine flash repros need the flash programmer core", () => {
+  // LYNX.ino and PCE.ino use FLASH.ino helpers that compile only with ENABLE_FLASH8.
+  const schema = parseConfig(source);
+  for (const core of ["ENABLE_LYNX", "ENABLE_PCE"]) {
+    const values = { ...defaultSelection(schema), HW5: true, [core]: true };
+    assert.deepEqual(validateSelection(schema, values), []);
+    values.ENABLE_FLASH = true;
+    values.ENABLE_FLASH8 = false;
+    assert.match(validateSelection(schema, values).join(), new RegExp(`${core}.*ENABLE_FLASH8`));
+    values.ENABLE_FLASH8 = true;
+    assert.deepEqual(validateSelection(schema, values), []);
+  }
+});
 test("generation round trips defaults and preserves the processing section byte for byte", () => {
   const schema = parseConfig(source),
     values = defaultSelection(schema);

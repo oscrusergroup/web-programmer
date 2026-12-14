@@ -297,7 +297,8 @@ export function CoreFields({ schema, values, onChange, disabled }: Props) {
       )}
       <p className="mt-5 text-xs leading-relaxed text-muted">
         SNES add-ons require the Super Nintendo core. CPS3 requires both flash
-        programmer cores. Dependencies are checked before building.
+        programmer cores. Flash repros for Atari Lynx or PC Engine also need the
+        8-bit flash programmer. Dependencies are checked before building.
       </p>
     </div>
   );
